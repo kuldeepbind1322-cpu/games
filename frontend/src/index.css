@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-love-bg text-gray-800 font-sans min-h-screen antialiased selection:bg-love-dark selection:text-white;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/30 backdrop-blur-2xl border border-white/40 shadow-[0_20px_40px_rgba(255,125,170,0.25)] rounded-3xl;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.62), 0 20px 40px rgba(255,110,170,0.25);
+    background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.5), transparent 35%), radial-gradient(circle at 80% 20%, rgba(255,204,222,0.25), transparent 45%);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 60%);
+    opacity: 0.8;
+    filter: blur(1px);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-love-dark to-love-coral;
+  }
+
+  .blurred-float {
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.2), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255,154,158,0.3), transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.25), transparent 50%);
+    animation: float 10s ease-in-out infinite;
+  }
+}
+
+/* Custom scratch card canvas styling */
+canvas {
+  touch-action: none;
+}
